@@ -1,0 +1,20 @@
+{
+  "name": "ai-engine-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local-only debugging tool: AI Engine condition validator, DPD bucket logic and prompt-level evaluation.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "python3 ../scripts/build-ai-engine-html.py public/index.html",
+    "start": "node server.js",
+    "test": "node --test --test-concurrency=1 test/",
+    "test:py": "cd ../../mpokket-aiengine && .venv/bin/python -m unittest discover -s ../local-dev/ai-engine-lab/py/tests -p 'test_*.py' -v"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.21.0",
+    "mongodb": "^7.10.0"
+  }
+}
